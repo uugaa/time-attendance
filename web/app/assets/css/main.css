@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+
+/* Production-д CDN-ээс хамаарахгүй — бүх стиль локал bundle (§1). */
+
+@theme {
+  /* Зам барилгын салбарын өнгө: хужир шар + бетон саарал */
+  --color-brand-50: #fefce8;
+  --color-brand-100: #fef9c3;
+  --color-brand-200: #fef08a;
+  --color-brand-400: #facc15;
+  --color-brand-500: #eab308;
+  --color-brand-600: #ca8a04;
+  --color-brand-700: #a16207;
+  --color-brand-900: #713f12;
+
+  --color-ink-50: #f8fafc;
+  --color-ink-100: #f1f5f9;
+  --color-ink-200: #e2e8f0;
+  --color-ink-300: #cbd5e1;
+  --color-ink-400: #94a3b8;
+  --color-ink-500: #64748b;
+  --color-ink-600: #475569;
+  --color-ink-700: #334155;
+  --color-ink-800: #1e293b;
+  --color-ink-900: #0f172a;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ink-100 text-ink-800 antialiased;
+    font-family:
+      'Segoe UI', 'Noto Sans', 'Helvetica Neue', Arial, system-ui, sans-serif;
+  }
+
+  /* Гарын товчлуураар навигаци — фокус ҮРГЭЛЖ харагдана (§47 хүртээмж) */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+}
+
+@layer components {
+  /* Tailwind 4-д `@apply`-аар өөрийн component класс дуудаж болохгүй тул
+     суурь стилийг сонгогч бүрт давтана. */
+  .btn,
+  .btn-primary,
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2
+           text-sm font-medium transition-colors
+           disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-brand-600 text-white hover:bg-brand-700;
+  }
+  .btn-ghost {
+    @apply border border-ink-300 bg-white text-ink-700 hover:bg-ink-50;
+  }
+
+  .field-label {
+    @apply mb-1 block text-sm font-medium text-ink-700;
+  }
+  .field-input {
+    @apply w-full rounded-md border border-ink-300 bg-white px-3 py-2 text-sm
+           placeholder:text-ink-400
+           focus:border-brand-500 focus:ring-2 focus:ring-brand-200 focus:outline-none;
+  }
+  .field-error {
+    @apply mt-1 text-xs text-red-600;
+  }
+
+  .card {
+    @apply rounded-lg border border-ink-200 bg-white shadow-sm;
+  }
+
+  .table-cell {
+    @apply px-4 py-3 text-sm;
+  }
+  .table-head {
+    @apply px-4 py-3 text-left text-xs font-semibold tracking-wide text-ink-500 uppercase;
+  }
+}

@@ -1,0 +1,59 @@
+# Анхдагч тохиргоо. Env хувьсагчаар дарж бичнэ: TA_<БҮЛЭГ>_<ТҮЛХҮҮР>
+#   postgre.host   → TA_POSTGRE_HOST
+#   auth.timeout   → TA_AUTH_TIMEOUT
+# Нууц үг, түлхүүрийг энд БИЧИХГҮЙ — зөвхөн env-ээр (§42).
+
+core:
+  # Хадгалалт үргэлж UTC. Энэ нь ХАРУУЛАХ ба work_date тодорхойлох бүс (§44).
+  default_timezone: Asia/Ulaanbaatar
+  default_locale: mn
+  list_limit: 200
+  upload_max_file_size: 10 # MB
+  organization_code: MAIN
+  # local | dev | staging | production
+  env: local
+
+cors:
+  allow_origins: http://localhost:3000,http://localhost:3001
+
+auth:
+  private_key_path: ./keys/private.pem
+  public_key_path: ./keys/public.pem
+  timeout: 8 # access token, цаг
+  refresh_timeout: 720 # refresh token, цаг (30 хоног)
+  password_min_len: 8
+  max_login_attempt: 5
+  login_block_minute: 15
+  bcrypt_cost: 12
+
+redis:
+  address: localhost:6379
+  password: ""
+  idle_timeout: 30
+  prefix: "TA_"
+
+postgre:
+  host: localhost
+  port: "5432"
+  username: ta
+  password: ""
+  database: time_attendance
+  table_prefix: t_
+  max_ide_conn: 10
+  max_open_conn: 40
+  max_conn_lifetime: 3600 # секунд
+
+storage:
+  s3:
+    endpoint: localhost:9000
+    access_key: ""
+    secret: ""
+    secure: false
+    bucket: time-attendance
+    private_bucket: time-attendance-private
+  presign_minute: 15
+
+seed:
+  admin_username: admin
+  admin_password: ""
+  admin_email: admin@example.com

@@ -1,0 +1,33 @@
+# Нууц
+.env
+.env.*
+!.env.example
+keys/
+*.pem
+backend/keys/
+infra/nginx/certs/
+
+# Go
+backend/log/
+backend/api
+backend/time-attendance
+*.test
+*.out
+
+# Node / Nuxt
+node_modules/
+.nuxt/
+.output/
+.data/
+dist/
+*.log
+.npm/
+
+# Орчин
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Docker volume-ийн локал хуулбар
+data/
